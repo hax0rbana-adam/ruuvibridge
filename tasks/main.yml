@@ -101,6 +101,9 @@
       
       [Service]
       ExecStart=/usr/local/bin/ruuvibridge -config /etc/ruuvibridge/config.yml -strict-config
+      
+      [Install]
+      WantedBy=multi-user.target
     dest: /etc/systemd/system/ruuvibridge.service
 
 - name: Starting ruuvibridge service
