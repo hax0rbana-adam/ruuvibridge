@@ -12,12 +12,21 @@
     path: /usr/local/bin/ruuvibridge
   register: binary_bridge
 
+- name: Get ruuvibridge version
+  ansible.builtin.shell: "ruuvibridge --version | sed 's/Version: v//'"
+  register: ruuvibridge_version_result
+  when: binary_bridge.stat.exists
+
+- name: Extract ruuvibridge version
+  ansible.builtin.set_fact:
+    ruuvibridge_version: "{{ ruuvibridge_version_result.stdout.strip() }}"
+
 - name: Downloading ruuvibridge
   ansible.builtin.unarchive:
-    src: https://github.com/Scrin/RuuviBridge/releases/download/v0.1.17/ruuvibridge-v0.1.17-linux-arm64.tar.gz
+    src: https://github.com/Scrin/RuuviBridge/releases/download/v1.0.3/ruuvibridge-v1.0.3-linux-arm64.tar.gz
     dest: /usr/local/bin
     remote_src: True
-  when: not binary_bridge.stat.exists
+  when: not binary_bridge.stat.exists or ruuvibridge_version is version('1.0.3', '<')
 
 - name: Creating directory for ruuvibridge configuration flie
   ansible.builtin.file:
