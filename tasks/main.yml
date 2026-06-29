@@ -49,6 +49,7 @@
         #username: optional_username
         #password: password
         topic_prefix: ruuvi
+        publish_raw: {{ruuvibridge_mqtt_publish_raw}}
         lwt_topic: ""
         lwt_online_payload: '{"state":"online"}'
         lwt_offline_payload: '{"state":"offline"}'

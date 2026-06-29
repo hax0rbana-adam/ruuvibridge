@@ -3,6 +3,7 @@ ruuvibridge_mqtt_enabled: true
 ruuvibridge_mqtt_destination_broker: tcp://192.168.0.2:1883
 # Default expects ruuvi-go-gateway to be sending data to a local MQTT broker
 ruuvibridge_mqtt_source_broker: tcp://localhost:1883
+ruuvibridge_mqtt_publish_raw: false
 
 # To bridge to an Influx DB server, use these
 ruuvibridge_influx_enabled: "false"
