@@ -42,6 +42,18 @@
         org: "{{ruuvibridge_influx_organization}}"
         bucket: "{{ruuvibridge_influx_bucket}}"
         measurement: "{{ruuvibridge_influx_measurement}}"
+      influxdb3_publisher:
+        enabled: {{ruuvibridge_influxdb3_enabled}}
+        minimum_interval: "{{ruuvibridge_influxdb3_minimum_interval}}"
+        url: "{{ruuvibridge_influxdb3_url}}"
+        auth_token: "{{ruuvibridge_influxdb3_auth_token}}"
+        database: "{{ruuvibridge_influxdb3_database}}"
+        measurement: "{{ruuvibridge_influxdb3_measurement}}"
+        timestamp_precision: "{{ruuvibridge_influxdb3_timestamp_precision}}"
+        # Uncomment to add additional influxdb tags to the measurements
+        #additional_tags:
+        #  mytag: myvalue
+        #  myothertag: myothervalue
       mqtt_publisher:
         enabled: {{ruuvibridge_mqtt_enabled}}
         broker_url: "{{ruuvibridge_mqtt_destination_broker}}"

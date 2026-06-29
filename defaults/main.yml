@@ -12,3 +12,15 @@ ruuvibridge_influx_token: changeme
 ruuvibridge_influx_organization: ""
 ruuvibridge_influx_bucket: ruuvi
 ruuvibridge_influx_measurement: ruuvi_measurements
+
+## Influx DB 3
+ruuvibridge_influxdb3_enabled: false
+# Minimum interval for measurements to publish per device. InfluxDB handles frequent updates very efficiently due to delta compression so the default is no limit
+ruuvibridge_influxdb3_minimum_interval: 0s
+ruuvibridge_influxdb3_url: https://changeme
+ruuvibridge_influxdb3_auth_token: changeme
+ruuvibridge_influxdb3_database: ruuvi
+ruuvibridge_influxdb3_measurement: ruuvi_measurements
+# Timstamp precision. Valid values: "second", "millisecond", "microsecond", "nanosecond" (default)
+ruuvibridge_influxdb3_timestamp_precision: nanosecond
+
