@@ -54,6 +54,10 @@
         #additional_tags:
         #  mytag: myvalue
         #  myothertag: myothervalue
+      prometheus:
+        enabled: {{ruuvibridge_prometheus_enabled}}
+        port: {{ruuvibridge_prometheus_port}}
+        measurement_metric_prefix: {{ruuvibridge_prometheus_measurement_metric_prefix}}
       mqtt_publisher:
         enabled: {{ruuvibridge_mqtt_enabled}}
         broker_url: "{{ruuvibridge_mqtt_destination_broker}}"
