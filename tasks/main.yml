@@ -78,6 +78,9 @@
         lwt_topic: ""
         lwt_online_payload: '{"state":"online"}'
         lwt_offline_payload: '{"state":"offline"}'
+      processing:
+        disable_formats: []
+        filter_mode: none
       logging:
         type: simple
         level: info
