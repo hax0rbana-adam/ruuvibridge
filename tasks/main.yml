@@ -78,6 +78,7 @@
         lwt_topic: ""
         lwt_online_payload: '{"state":"online"}'
         lwt_offline_payload: '{"state":"offline"}'
+      tag_names: {{ ruuvibridge_tag_names }}
       processing:
         disable_formats: []
         filter_mode: none
