@@ -1,3 +1,4 @@
+ruuvibridge_version: "1.0.3"
 # If you want to enable relaying to an MQTT server, use these options
 ruuvibridge_mqtt_enabled: true
 ruuvibridge_mqtt_destination_broker: tcp://192.168.0.2:1883
