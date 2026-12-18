@@ -19,7 +19,7 @@
 
 - name: Extract ruuvibridge version
   ansible.builtin.set_fact:
-    ruuvibridge_version: "{{ ruuvibridge_version_result.stdout.strip() }}"
+    ruuvibridge_version: "{{ ruuvibridge_version_result.stdout.strip() if 'stdout' in ruuvibridge_version_result else '0' }}"
 
 - name: Set desired ruuvibridge version
   ansible.builtin.set_fact:
