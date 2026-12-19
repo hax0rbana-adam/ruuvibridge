@@ -1,5 +1,14 @@
 A simple role to install RuuviBridge on Debian.
 
+This role assumes you can use your bluetooth interface. If you are on a freshly
+installed raspberry pi, this is not the case because rfkill will be blocking
+it by default.
+
+To fix this, set your country code using `raspi-config` and then either reboot
+or use rfkill to identify your bluetooth hardware (`rfkill list`) and then
+unblock it (`rfkill unblock 0`). After this, `rckill list` should show that
+bluetooth is netiher soft blocked nor hard blocked.
+
 # Examples
 ## Playbook
 Here's an example of a playbook to install RuuviBridge on the local machine. It
