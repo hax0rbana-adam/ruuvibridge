@@ -1,0 +1,8 @@
+- name: Restart ruuvibridge service
+  ansible.builtin.systemd:
+    daemon_reload: true
+    name: ruuvibridge
+    enabled: true
+    state: restarted
+    # Use restarted to ensure any config changes are picked up if the
+    # playbook is run a second time

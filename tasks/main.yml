@@ -13,9 +13,10 @@
   register: binary_bridge
 
 - name: Get ruuvibridge version
+  when: binary_bridge.stat.exists
   ansible.builtin.shell: "ruuvibridge --version | sed 's/Version: v//'"
   register: ruuvibridge_version_result
-  when: binary_bridge.stat.exists
+  changed_when: false
 
 - name: Extract ruuvibridge version
   ansible.builtin.set_fact:
@@ -26,11 +27,12 @@
     ruuvibridge_desired_version: "{{ ruuvibridge_version }}"
 
 - name: Downloading ruuvibridge
+  when: not binary_bridge.stat.exists or ruuvibridge_version is version(ruuvibridge_desired_version, '<')
   ansible.builtin.unarchive:
     src: "https://github.com/Scrin/RuuviBridge/releases/download/v{{ ruuvibridge_version }}/ruuvibridge-v{{ ruuvibridge_version }}-linux-arm64.tar.gz"
     dest: /usr/local/bin
     remote_src: True
-  when: not binary_bridge.stat.exists or ruuvibridge_version is version(ruuvibridge_desired_version, '<')
+  notify: Restart ruuvibridge service
 
 - name: Creating directory for ruuvibridge configuration flie
   ansible.builtin.file:
@@ -90,6 +92,7 @@
         type: simple
         level: info
     dest: /etc/ruuvibridge/config.yml
+  notify: Restart ruuvibridge service
 
 - name: Creating service file to run ruuvibridge as a systemd service
   ansible.builtin.copy:
@@ -105,12 +108,4 @@
       [Install]
       WantedBy=multi-user.target
     dest: /etc/systemd/system/ruuvibridge.service
-
-- name: Starting ruuvibridge service
-  ansible.builtin.systemd:
-    daemon_reload: true
-    name: ruuvibridge
-    enabled: true
-    state: restarted
-    # Use restarted to ensure any config changes are picked up if the
-    # playbook is run a second time
+  notify: Restart ruuvibridge service
