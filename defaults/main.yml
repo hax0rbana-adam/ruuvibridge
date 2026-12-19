@@ -34,4 +34,4 @@ ruuvibridge_prometheus_port: 8081
 # v1.0.0 changed the default to "ruuvi" when support for Ruuvi Air was added. Change this to "ruuvitag" if you want to retain the old prefix
 ruuvibridge_prometheus_measurement_metric_prefix: ruuvi
 
-ruuvibridge_tag_names: []
+ruuvibridge_tag_names: {}
